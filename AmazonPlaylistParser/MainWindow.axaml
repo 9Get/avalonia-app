@@ -1,0 +1,70 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="using:AmazonPlaylistParser.Models"
+        x:Class="AmazonPlaylistParser.MainWindow"
+        Title="Amazon Music Playlist Parser (Selenium)"
+        Width="900" Height="600">
+
+    <ScrollViewer>
+        <StackPanel Margin="10">
+            
+            <!-- URL Input -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="URL:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox Name="UrlTextBox" Width="600" Margin="0,0,10,0" 
+                         Watermark="https://music.amazon.com/playlists/..."/>
+                <Button Name="ParseButton" Content="Parse" Width="100" Click="ParseButton_Click"/>
+            </StackPanel>
+
+            <!-- Status -->
+            <TextBlock Name="StatusText" Margin="0,0,0,10" Foreground="Gray" 
+                       Text="Enter an Amazon Music URL and click Parse"/>
+
+            <!-- Playlist Info -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                <Image Name="PlaylistImage" Width="100" Height="100" Margin="0,0,15,0"/>
+                <StackPanel>
+                    <TextBlock Name="PlaylistNameText" FontSize="18" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <TextBlock Name="PlaylistDescText" TextWrapping="Wrap" MaxWidth="650"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Songs Header -->
+            <Grid Margin="0,0,0,5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Song Name" FontWeight="Bold" Margin="5,0"/>
+                <TextBlock Grid.Column="1" Text="Artist Name" FontWeight="Bold" Margin="5,0"/>
+                <TextBlock Grid.Column="2" Text="Album Name" FontWeight="Bold" Margin="5,0"/>
+                <TextBlock Grid.Column="3" Text="Duration" FontWeight="Bold" Margin="5,0"/>
+            </Grid>
+
+            <!-- Songs ListBox -->
+            <ListBox Name="SongsListBox" Height="350">
+                <ListBox.ItemTemplate>
+                    <DataTemplate DataType="models:Song">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="250"/>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="100"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="{Binding SongName}" Margin="5,2"/>
+                            <TextBlock Grid.Column="1" Text="{Binding ArtistName}" Margin="5,2"/>
+                            <TextBlock Grid.Column="2" Text="{Binding AlbumName}" Margin="5,2"/>
+                            <TextBlock Grid.Column="3" Text="{Binding Duration}" Margin="5,2"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>
